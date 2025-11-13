@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>{{ article.title }}</title>
+  <style>
+    body{ font-family: "Microsoft JhengHei"; margin:2rem; background:#fff }
+    .meta{ color:#666; font-size:0.9rem }
+    button, a.btn{ margin-right:0.6rem; padding:8px 12px; border-radius:6px; text-decoration:none }
+    a.btn{ background:#2196F3; color:#fff }
+    form button{ background:#f44336; color:#fff; border:none }
+  </style>
+</head>
+<body>
+  <h1>{{ article.title }}</h1>
+  <p class="meta">心情：{{ article.mood or '（未填）' }}　•　建立時間：{{ article.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+  <hr>
+  <p style="white-space:pre-wrap">{{ article.content }}</p>
+
+  <p>
+    <a href="{{ url_for('index') }}" class="btn">回到文章列表</a>
+    <a href="{{ url_for('edit_page', article_id=article.id) }}" class="btn">編輯文章</a>
+
+    <!-- 刪除用 POST 表單（避免 GET 刪除） -->
+    <form method="post" action="{{ url_for('delete_article_html', article_id=article.id) }}" style="display:inline"
+          onsubmit="return confirm('確定要刪除此文章嗎？');">
+      <button type="submit">刪除文章</button>
+    </form>
+  </p>
+</body>
+</html>

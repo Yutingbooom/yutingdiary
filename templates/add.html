@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>新增文章</title>
+  <style>
+    body{ font-family: "Microsoft JhengHei"; margin: 2rem; background:#fafafa }
+    form{ max-width:600px }
+    label{ display:block; margin-top:0.8rem }
+    input, textarea, select{ width:100%; padding:8px; border-radius:6px; border:1px solid #ccc }
+    button{ margin-top:1rem; padding:8px 14px; border-radius:6px; background:#2196F3; color:#fff; border:none }
+    .error{ color:red }
+  </style>
+</head>
+<body>
+  <h1>🖋 新增文章</h1>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <form method="post">
+    <label>標題</label>
+    <input name="title" value="{{ title or '' }}" required>
+    <label>心情</label>
+    <select name="mood">
+      <option value="">請選擇</option>
+      <option {% if mood == '開心 😊' %}selected{% endif %}>開心 😊</option>
+      <option {% if mood == '平靜 🌤️' %}selected{% endif %}>平靜 🌤️</option>
+      <option {% if mood == '難過 😢' %}selected{% endif %}>難過 😢</option>
+      <option {% if mood == '生氣 😠' %}selected{% endif %}>生氣 😠</option>
+    </select>
+    <label>內容</label>
+    <textarea name="content" rows="8" required>{{ content or '' }}</textarea>
+    <button type="submit">儲存</button>
+  </form>
+  <p><a href="{{ url_for('index') }}">回到列表</a></p>
+</body>
+</html>
